@@ -1,1 +1,989 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduHack Adjud 2025 – Activități interactive</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Plan interactiv de activități pentru EduHack Adjud 2025 – Digital Skills for Equal Futures."
+  />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --bg-card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #0050a0;
+      --accent-soft: #e3efff;
+      --border: #dde3f0;
+      --radius-lg: 18px;
+      --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --danger: #b91c1c;
+      --success: #16a34a;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #e3efff 0, #f5f7fb 40%, #f5f7fb 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 20px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .header-pill {
+      border-radius: 999px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(221, 227, 240, 0.8);
+      backdrop-filter: blur(6px);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--success);
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto 24px;
+      padding: 10px 20px 26px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-main h1 {
+      font-size: clamp(1.9rem, 3vw, 2.3rem);
+      margin: 0 0 10px;
+    }
+
+    .hero-main h1 span {
+      color: var(--accent);
+    }
+
+    .hero-main p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 9px 18px;
+      border: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(0, 80, 160, 0.25);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 80, 160, 0.3);
+      background: #004080;
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .hero-side {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(221, 227, 240, 0.8);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-side strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .hero-side ul {
+      padding-left: 18px;
+      margin: 6px 0 0;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto 40px;
+      padding: 0 20px 28px;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .activities-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .nav-chip {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+    }
+
+    .nav-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .activities-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .activity {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 16px;
+    }
+
+    .activity-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .activity-title {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .activity-title h2 {
+      font-size: 1.05rem;
+      margin: 0;
+    }
+
+    .activity-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge-step {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .activity-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #d1d5db;
+    }
+
+    .status-dot.done {
+      background: var(--success);
+    }
+
+    .activity-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .activity-body p {
+      margin: 0 0 8px;
+    }
+
+    .steps {
+      margin: 8px 0 10px;
+      padding: 0;
+      list-style: none;
+      font-size: 0.85rem;
+    }
+
+    .steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .steps input[type="checkbox"] {
+      margin-top: 3px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #edf0f7;
+      overflow: hidden;
+      margin: 4px 0 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #38bdf8);
+      transition: width 0.15s ease-out;
+    }
+
+    details {
+      margin-top: 4px;
+      border-radius: 10px;
+      background: #f9fafb;
+      border: 1px dashed #e5e7eb;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    details summary {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .result-block {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #e5e7eb;
+      font-size: 0.85rem;
+    }
+
+    .result-block h3 {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .result-placeholder {
+      margin: 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    footer {
+      max-width: 1100px;
+      margin: 0 auto 20px;
+      padding: 0 20px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      border-top: 1px dashed #e5e7eb;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .activity-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-text">EduHack Adjud 2025</div>
+    <div class="header-pill">
+      <span class="header-dot"></span>
+      <span>Digital Skills for Equal Futures – atelier de o zi</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <h1>
+        Plan de activități
+        <span>interactiv</span>
+        pentru tineri.
+      </h1>
+      <p>
+        Acest website te ajută, ca facilitator, să parcurgi pas cu pas cele 6 activități din
+        programul <strong>EduHack Adjud 2025 – Digital Skills for Equal Futures</strong>, într-un mod clar,
+        modern și participativ.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" id="startActivities">
+          Mergem la activități
+          <span>↓</span>
+        </button>
+        <button class="btn-secondary" id="scrollToNav">
+          Vezi structura zilei
+        </button>
+      </div>
+    </div>
+    <aside class="hero-side">
+      <strong>Scopul zilei</strong>
+      <ul>
+        <li>tinerii se conectează la tema viitorului digital incluziv;</li>
+        <li>lucrează în echipe diverse și creează soluții curajoase;</li>
+        <li>exersează gândirea critică, creativitatea și colaborarea;</li>
+        <li>își imaginează nu un singur viitor, ci <em>viitoruri posibile</em>.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <main>
+    <div class="section-label" id="navTop">Structura zilei</div>
+    <div class="activities-nav" id="scrollToActivities">
+      <button class="nav-chip" data-target="act1">1. Introducere & Icebreaker</button>
+      <button class="nav-chip" data-target="act2">2. Brainstorming</button>
+      <button class="nav-chip" data-target="act3">3. Viitorul 2035</button>
+      <button class="nav-chip" data-target="act4">4. Prototipare</button>
+      <button class="nav-chip" data-target="act5">5. Prezentări</button>
+      <button class="nav-chip" data-target="act6">6. Reflecție finală</button>
+    </div>
+
+    <div class="activities-list">
+      <!-- ACTIVITATEA 1 -->
+      <section class="activity" id="act1" data-activity="1">
+        <div class="activity-header">
+          <div class="activity-title">
+            <span class="badge-step">Activitatea 1 · 09:30 – 10:00</span>
+            <h2>Introducere interactivă și icebreaker</h2>
+            <div class="activity-meta">
+              Scop: conectare, energie, intrare în tema „viitor digital incluziv”.
+            </div>
+          </div>
+          <div class="activity-status">
+            <span class="status-dot" id="status1"></span>
+            <span class="status-label" id="statusLabel1">În curs</span>
+          </div>
+        </div>
+
+        <div class="activity-body">
+          <p>
+            Îi întâmpini pe tineri, setezi contextul EduHack Adjud 2025 și îi ajuți să se
+            cunoască printr-un joc simplu legat de „viitor digital”. Folosești cartonul mare
+            pentru „cuvântul viitorului” și prezentările în perechi.
+          </p>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress1"></div>
+          </div>
+
+          <ul class="steps">
+            <li>
+              <input type="checkbox" id="a1s1" />
+              <label for="a1s1">
+                Am salutat grupul și am explicat pe scurt tema <strong>Digital Skills for Equal Futures</strong>.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a1s2" />
+              <label for="a1s2">
+                Am făcut exercițiul „Cuvântul viitorului” și am notat cuvintele pe cartonul mare.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a1s3" />
+              <label for="a1s3">
+                Participanții au lucrat în perechi: talent digital + aspirație pentru viitor și
+                s-au prezentat în plen.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a1s4" />
+              <label for="a1s4">
+                Am format 4 echipe mixte (vârstă, medii) și am distribuit cartoanele și materialele.
+              </label>
+            </li>
+          </ul>
+
+          <details>
+            <summary>Sugestii de formulări pentru facilitator</summary>
+            <p>
+              „Viitorul digital nu urmează neapărat o linie dreaptă din prezent. Azi vă invit să gândim
+              îndrăzneț, în afara tiparelor.”<br />
+              „Spune primul cuvânt care îți vine în minte când auzi <em>viitor digital</em> – orice e binevenit.”
+            </p>
+          </details>
+
+          <div class="result-block">
+            <h3>Rezultatul activității</h3>
+            <p class="result-placeholder">
+              Aici poți descrie, după eveniment, ce a ieșit: exemple de cuvinte alese, tipuri de talente
+              digitale identificate, atmosfera creată etc. <br />
+              <strong>Editează acest text direct în HTML cu formularea ta.</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVITATEA 2 -->
+      <section class="activity" id="act2" data-activity="2">
+        <div class="activity-header">
+          <div class="activity-title">
+            <span class="badge-step">Activitatea 2 · 10:00 – 11:00</span>
+            <h2>Brainstorming creativ în echipe</h2>
+            <div class="activity-meta">
+              Scop: identificarea problemelor și generarea de idei pentru un viitor digital incluziv.
+            </div>
+          </div>
+          <div class="activity-status">
+            <span class="status-dot" id="status2"></span>
+            <span class="status-label" id="statusLabel2">În curs</span>
+          </div>
+        </div>
+
+        <div class="activity-body">
+          <p>
+            Fiecare echipă pornește de la o întrebare largă (ex. „Cum putem asigura șanse digitale egale
+            pentru toți tinerii?”) și construiește un mozaic de idei pe carton, apoi selectează o direcție
+            principală pe care o va dezvolta.
+          </p>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress2"></div>
+          </div>
+
+          <ul class="steps">
+            <li>
+              <input type="checkbox" id="a2s1" />
+              <label for="a2s1">
+                Am formulat provocarea de pornire pentru fiecare echipă (întrebarea broad).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a2s2" />
+              <label for="a2s2">
+                Am reamintit regulile de brainstorming (fără critică, multe idei, construim pe ideile altora).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a2s3" />
+              <label for="a2s3">
+                Echipele au generat idei pe stickere colorate și le-au lipit pe carton (probleme, nevoi, soluții).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a2s4" />
+              <label for="a2s4">
+                Ideile au fost grupate pe teme (educație, acces, joburi ale viitorului, fete în IT etc.).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a2s5" />
+              <label for="a2s5">
+                Prin vot cu stickere, echipa a ales o idee principală / direcție centrală.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a2s6" />
+              <label for="a2s6">
+                (Opțional) Fiecare echipă a anunțat pe scurt în plen ideea pe care o va dezvolta.
+              </label>
+            </li>
+          </ul>
+
+          <details>
+            <summary>Accent pe gândire neliniară</summary>
+            <p>
+              Încurajează-le ideile de tip „leapfrogging”: să nu copieze doar ce există, ci să sară direct
+              la variante mai curajoase pentru 2030–2035.
+            </p>
+          </details>
+
+          <div class="result-block">
+            <h3>Rezultatul activității</h3>
+            <p class="result-placeholder">
+              Aici poți nota principalele teme apărute (ex. acces la internet în sate, hub-uri digitale,
+              programe pentru fete în STEM) și titlurile ideilor alese de echipe. <br />
+              <strong>Editează secțiunea în cod cu rezultatele reale.</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVITATEA 3 -->
+      <section class="activity" id="act3" data-activity="3">
+        <div class="activity-header">
+          <div class="activity-title">
+            <span class="badge-step">Activitatea 3 · 11:15 – 12:15</span>
+            <h2>Joc de vizualizare a viitorului digital</h2>
+            <div class="activity-meta">
+              Scop: scenarii de viitor (2035), roluri și impactul soluțiilor asupra comunității.
+            </div>
+          </div>
+          <div class="activity-status">
+            <span class="status-dot" id="status3"></span>
+            <span class="status-label" id="statusLabel3">În curs</span>
+          </div>
+        </div>
+
+        <div class="activity-body">
+          <p>
+            Echipele „călătoresc” în anul 2035 și creează o știre sau o scenetă despre cum arată lumea
+            în care soluția lor a avut succes. Se evidențiază beneficiarii și competențele digitale cheie.
+          </p>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress3"></div>
+          </div>
+
+          <ul class="steps">
+            <li>
+              <input type="checkbox" id="a3s1" />
+              <label for="a3s1">
+                Am explicat jocul: suntem în 2035, soluția este implementată – cum arată lumea?
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a3s2" />
+              <label for="a3s2">
+                Echipele au distribuit roluri (reporter, beneficiar, inițiator / dezvoltator etc.).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a3s3" />
+              <label for="a3s3">
+                Echipele au creat „știrea din viitor” pe carton (titlu, imagini / simboluri, bullet-uri).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a3s4" />
+              <label for="a3s4">
+                Fiecare echipă a prezentat neformal scenariul (explicând desenul sau jucând o scenetă).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a3s5" />
+              <label for="a3s5">
+                Am tras împreună concluzii despre competențele digitale și tipurile de viitor imaginate.
+              </label>
+            </li>
+          </ul>
+
+          <details>
+            <summary>Fir narativ sugerat</summary>
+            <p>
+              „Reporterul” din 2035 intervievează un tânăr beneficiar și pe inițiatorul proiectului. Întrebări
+              posibile: „Cum ți-a schimbat viața soluția?”, „Ce a fost nevoie să învățați ca să ajungeți aici?”.
+            </p>
+          </details>
+
+          <div class="result-block">
+            <h3>Rezultatul activității</h3>
+            <p class="result-placeholder">
+              Poți povesti aici 2–3 exemple de scenarii memorabile: cum arătau ziarele din viitor, ce
+              mesaje-cheie au apărut, ce competențe digitale au fost recurente. <br />
+              <strong>Personalizează textul direct în HTML.</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVITATEA 4 -->
+      <section class="activity" id="act4" data-activity="4">
+        <div class="activity-header">
+          <div class="activity-title">
+            <span class="badge-step">Activitatea 4 · 13:15 – 14:45</span>
+            <h2>Atelier de prototipare pe carton</h2>
+            <div class="activity-meta">
+              Scop: transformarea ideii într-un prototip vizual clar, pregătit pentru prezentare.
+            </div>
+          </div>
+          <div class="activity-status">
+            <span class="status-dot" id="status4"></span>
+            <span class="status-label" id="statusLabel4">În curs</span>
+          </div>
+        </div>
+
+        <div class="activity-body">
+          <p>
+            Echipele își transformă ideile în prototipuri vizuale: interfețe de aplicații, diagrame de
+            programe educaționale sau schițe de laboratoare digitale mobile – folosind carton, stickere și
+            cuvinte-cheie.
+          </p>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress4"></div>
+          </div>
+
+          <ul class="steps">
+            <li>
+              <input type="checkbox" id="a4s1" />
+              <label for="a4s1">
+                Echipele și-au reamintit ideea aleasă și insight-urile din jocul de vizualizare.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a4s2" />
+              <label for="a4s2">
+                Au planificat ce elemente esențiale trebuie incluse în prototip (problema, componente,
+                utilizatori, impact).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a4s3" />
+              <label for="a4s3">
+                Au realizat desenul / schema prototipului pe carton (interfață, program, spațiu fizic etc.).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a4s4" />
+              <label for="a4s4">
+                Au făcut un schimb scurt de feedback între echipe (1 minut / echipă) și au primit idei noi.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a4s5" />
+              <label for="a4s5">
+                Au ajustat și finalizat prototipul, clarificând: ce face, cum funcționează, cine îl folosește,
+                ce impact are.
+              </label>
+            </li>
+          </ul>
+
+          <details>
+            <summary>Elemente de prototip de urmărit</summary>
+            <p>
+              Încurajează-i să includă: numele soluției ca titlu, săgeți pentru flux, iconițe pentru roluri și
+              câteva cuvinte-cheie lângă elementele importante.
+            </p>
+          </details>
+
+          <div class="result-block">
+            <h3>Rezultatul activității</h3>
+            <p class="result-placeholder">
+              Aici poți descrie tipurile de prototipuri realizate de echipe, ce soluții au apărut (ex. laborator
+              mobil, platformă de mentorat, centru comunitar etc.). <br />
+              <strong>Înlocuiește cu exemplele reale după eveniment.</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVITATEA 5 -->
+      <section class="activity" id="act5" data-activity="5">
+        <div class="activity-header">
+          <div class="activity-title">
+            <span class="badge-step">Activitatea 5 · 15:00 – 16:00</span>
+            <h2>Prezentarea finală a ideilor</h2>
+            <div class="activity-meta">
+              Scop: exersarea pitch-ului, celebrarea creativității și evidențierea impactului.
+            </div>
+          </div>
+          <div class="activity-status">
+            <span class="status-dot" id="status5"></span>
+            <span class="status-label" id="statusLabel5">În curs</span>
+          </div>
+        </div>
+
+        <div class="activity-body">
+          <p>
+            Echipele prezintă în 5 minute problema, soluția, prototipul și impactul. Publicul poate pune
+            întrebări, iar tu poți oferi feedback constructiv și badge-uri simbolice.
+          </p>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress5"></div>
+          </div>
+
+          <ul class="steps">
+            <li>
+              <input type="checkbox" id="a5s1" />
+              <label for="a5s1">
+                Am stabilit ordinea prezentărilor și am încurajat ascultarea activă și notarea întrebărilor.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a5s2" />
+              <label for="a5s2">
+                Fiecare echipă a prezentat problema, soluția și prototipul (≈5 minute / echipă).
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a5s3" />
+              <label for="a5s3">
+                Am evidențiat originalitatea și modul în care soluția reduce inegalitățile digitale.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a5s4" />
+              <label for="a5s4">
+                După fiecare prezentare, au existat 2–3 minute de întrebări și feedback.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a5s5" />
+              <label for="a5s5">
+                Am oferit apreciere publică / badge-uri simbolice (ex. cel mai mare impact social, cea mai
+                creativă idee).
+              </label>
+            </li>
+          </ul>
+
+          <details>
+            <summary>Exemplu de deschidere pentru pitch</summary>
+            <p>
+              „În comunitatea noastră, mulți tineri nu au acces la... Soluția noastră propune să schimbăm
+              acest lucru prin...” – apoi arată prototipul și explică beneficiile.
+            </p>
+          </details>
+
+          <div class="result-block">
+            <h3>Rezultatul activității</h3>
+            <p class="result-placeholder">
+              Notează aici ce idei au impresionat cel mai mult, eventual câștigătorii sau reacțiile
+              participanților / invitaților. <br />
+              <strong>Este spațiul tău pentru concluziile de prezentare.</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVITATEA 6 -->
+      <section class="activity" id="act6" data-activity="6">
+        <div class="activity-header">
+          <div class="activity-title">
+            <span class="badge-step">Activitatea 6 · 16:00 – 16:15</span>
+            <h2>Încheiere și reflecție finală</h2>
+            <div class="activity-meta">
+              Scop: consolidarea experienței, feedback și motivație pentru pașii următori.
+            </div>
+          </div>
+          <div class="activity-status">
+            <span class="status-dot" id="status6"></span>
+            <span class="status-label" id="statusLabel6">În curs</span>
+          </div>
+        </div>
+
+        <div class="activity-body">
+          <p>
+            În cerc, fiecare participant împărtășește un lucru care i-a plăcut și o idee nouă despre
+            viitorul digital incluziv. Închei cu un mesaj inspirațional și, dacă există timp, cu o fotografie
+            de grup.
+          </p>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress6"></div>
+          </div>
+
+          <ul class="steps">
+            <li>
+              <input type="checkbox" id="a6s1" />
+              <label for="a6s1">
+                Am format cercul feedback-ului / am folosit „obiectul magic” pentru a da cuvântul pe rând.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a6s2" />
+              <label for="a6s2">
+                Fiecare participant a spus un lucru care i-a plăcut și o idee nouă despre viitorul digital.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a6s3" />
+              <label for="a6s3">
+                Am încheiat cu un mesaj de inspirație și încurajare pentru a continua inițiativele.
+              </label>
+            </li>
+            <li>
+              <input type="checkbox" id="a6s4" />
+              <label for="a6s4">
+                Am făcut o fotografie de grup / un moment de celebrare și networking final.
+              </label>
+            </li>
+          </ul>
+
+          <details>
+            <summary>Mesaj de încheiere posibil</summary>
+            <p>
+              „Dacă ne plac imaginile despre cum ar putea să fie digitalizarea, vom începe să facem lucruri
+              care ne duc în acea direcție. Azi ați creat exact astfel de imagini – nu opriți aici.”
+            </p>
+          </details>
+
+          <div class="result-block">
+            <h3>Rezultatul activității</h3>
+            <p class="result-placeholder">
+              Aici poți scrie ce ai observat la final: starea de spirit, ideile-cheie împărtășite, cum au
+              reacționat tinerii, ce își doresc „pe mai departe”. <br />
+              <strong>Editează cu observațiile tale după eveniment.</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>EduHack Adjud 2025 – Digital Skills for Equal Futures</span>
+    <span>Design inspirat de formatul programelor europene și Erasmus+.</span>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const startBtn = document.getElementById("startActivities");
+      const navBtn = document.getElementById("scrollToNav");
+      const navTop = document.getElementById("navTop");
+
+      function smoothScrollTo(el) {
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      if (startBtn) {
+        startBtn.addEventListener("click", () => {
+          const first = document.getElementById("act1");
+          smoothScrollTo(first);
+        });
+      }
+
+      if (navBtn && navTop) {
+        navBtn.addEventListener("click", () => smoothScrollTo(navTop));
+      }
+
+      // Navigație prin chip-uri
+      document.querySelectorAll(".nav-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const targetId = chip.getAttribute("data-target");
+          const el = document.getElementById(targetId);
+          smoothScrollTo(el);
+        });
+      });
+
+      // Funcție generică pentru progres & status
+      function setupActivity(activityNumber, stepIds) {
+        const statusDot = document.getElementById("status" + activityNumber);
+        const statusLabel = document.getElementById("statusLabel" + activityNumber);
+        const progressFill = document.getElementById("progress" + activityNumber);
+
+        const checkboxes = stepIds
+          .map((id) => document.getElementById(id))
+          .filter(Boolean);
+
+        function update() {
+          const total = checkboxes.length;
+          const checked = checkboxes.filter((c) => c.checked).length;
+          const percent = total > 0 ? (checked / total) * 100 : 0;
+
+          if (progressFill) {
+            progressFill.style.width = percent + "%";
+          }
+          if (checked === total && total > 0) {
+            statusDot && statusDot.classList.add("done");
+            if (statusLabel) statusLabel.textContent = "Complet";
+          } else if (checked > 0) {
+            statusDot && statusDot.classList.remove("done");
+            if (statusLabel) statusLabel.textContent = "În progres";
+          } else {
+            statusDot && statusDot.classList.remove("done");
+            if (statusLabel) statusLabel.textContent = "În curs";
+          }
+        }
+
+        checkboxes.forEach((cb) => cb.addEventListener("change", update));
+        update(); // inițial
+      }
+
+      // Legăm fiecare activitate de check-list-ul ei
+      setupActivity(1, ["a1s1", "a1s2", "a1s3", "a1s4"]);
+      setupActivity(2, ["a2s1", "a2s2", "a2s3", "a2s4", "a2s5", "a2s6"]);
+      setupActivity(3, ["a3s1", "a3s2", "a3s3", "a3s4", "a3s5"]);
+      setupActivity(4, ["a4s1", "a4s2", "a4s3", "a4s4", "a4s5"]);
+      setupActivity(5, ["a5s1", "a5s2", "a5s3", "a5s4", "a5s5"]);
+      setupActivity(6, ["a6s1", "a6s2", "a6s3", "a6s4"]);
+    });
+  </script>
+</body>
+</html>
