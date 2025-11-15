@@ -2,25 +2,29 @@
 <html lang="ro">
 <head>
   <meta charset="UTF-8" />
-  <title>EduHack Adjud 2025 – Activități interactive</title>
+  <title>EduHack Adjud 2025 – Digital Skills Quest</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="Plan interactiv de activități pentru EduHack Adjud 2025 – Digital Skills for Equal Futures."
+    content="EduHack Adjud 2025 – Digital Skills for Equal Futures. Pagina de joc cu activități interactive, progres și idei pentru tineri."
   />
   <style>
     :root {
-      --bg: #f5f7fb;
-      --bg-card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --accent: #0050a0;
-      --accent-soft: #e3efff;
-      --border: #dde3f0;
-      --radius-lg: 18px;
-      --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
-      --danger: #b91c1c;
-      --success: #16a34a;
+      /* PALETA MODERNĂ, JOC-LIKE */
+      --bg: #050816;
+      --bg-soft: #050816;
+      --bg-card: #0b1020;
+      --bg-card-soft: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #6366f1;      /* indigo */
+      --accent-2: #f97316;    /* orange */
+      --accent-3: #22c55e;    /* green */
+      --border: #1f2937;
+      --radius-lg: 20px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.75);
+      --success: #22c55e;
+      --danger: #f97373;
     }
 
     * {
@@ -30,20 +34,30 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #e3efff 0, #f5f7fb 40%, #f5f7fb 100%);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(94, 234, 212, 0.08) 0, transparent 45%),
+        radial-gradient(circle at 100% 0%, rgba(244, 114, 182, 0.09) 0, transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(129, 140, 248, 0.15) 0, transparent 55%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
 
     a {
-      color: var(--accent);
+      color: #a5b4fc;
       text-decoration: none;
     }
 
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* HEADER */
+
     header {
-      max-width: 1100px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 20px 20px 8px;
+      padding: 18px 20px 6px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -51,62 +65,133 @@
     }
 
     .logo-text {
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #facc15 0, #f97316 40%, #ea580c 70%);
+      box-shadow:
+        0 0 20px rgba(250, 204, 21, 0.7),
+        0 0 40px rgba(248, 113, 113, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
     }
 
     .header-pill {
       border-radius: 999px;
       padding: 6px 14px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(221, 227, 240, 0.8);
-      backdrop-filter: blur(6px);
-      font-size: 0.8rem;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      backdrop-filter: blur(12px);
+      font-size: 0.78rem;
       color: var(--muted);
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .header-dot {
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
       border-radius: 999px;
-      background: var(--success);
+      background: radial-gradient(circle at 30% 30%, #bbf7d0 0, #22c55e 50%, #15803d 100%);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
     }
 
+    /* HERO */
+
     .hero {
-      max-width: 1100px;
-      margin: 0 auto 24px;
-      padding: 10px 20px 26px;
+      max-width: 1160px;
+      margin: 0 auto 22px;
+      padding: 8px 20px 26px;
       display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.4fr);
       gap: 32px;
       align-items: center;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .hero {
         grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    .hero-main h1 {
-      font-size: clamp(1.9rem, 3vw, 2.3rem);
+    .hero-main {
+      position: relative;
+      padding: 14px 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.18), rgba(14, 165, 233, 0.18));
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      font-size: 0.75rem;
+      color: #c7d2fe;
+      margin-bottom: 10px;
+    }
+
+    .hero-badge-emoji {
+      font-size: 1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3.4vw, 2.8rem);
+      line-height: 1.1;
       margin: 0 0 10px;
+      letter-spacing: 0.01em;
     }
 
-    .hero-main h1 span {
-      color: var(--accent);
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #a855f7, #ec4899, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
     }
 
-    .hero-main p {
-      margin: 0 0 14px;
+    .hero-subtitle {
+      font-size: 0.98rem;
       color: var(--muted);
-      max-width: 580px;
+      margin: 0 0 10px;
+      max-width: 620px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-emoji {
+      font-size: 0.95rem;
     }
 
     .hero-actions {
@@ -114,98 +199,357 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-top: 6px;
+      margin-top: 10px;
     }
 
+    /* BUTOANE 3D */
+
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, #4f46e5, #ec4899);
       color: #ffffff;
       border-radius: 999px;
-      padding: 9px 18px;
+      padding: 10px 20px;
       border: none;
       font-size: 0.9rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 10px 25px rgba(0, 80, 160, 0.25);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+      box-shadow:
+        0 16px 30px rgba(79, 70, 229, 0.7),
+        0 0 0 1px rgba(129, 140, 248, 0.4);
+      transform: translateY(0);
+      transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        filter 0.12s ease;
+    }
+
+    .btn-primary span.icon {
+      font-size: 1.1rem;
     }
 
     .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 30px rgba(0, 80, 160, 0.3);
-      background: #004080;
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 40px rgba(79, 70, 229, 0.9),
+        0 0 0 1px rgba(129, 140, 248, 0.6);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+      box-shadow:
+        0 10px 20px rgba(79, 70, 229, 0.7),
+        0 0 0 1px rgba(129, 140, 248, 0.5);
     }
 
     .btn-secondary {
       border-radius: 999px;
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.85);
+      padding: 9px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.08), rgba(15, 23, 42, 0.96));
       font-size: 0.85rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       color: var(--muted);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.7);
+      transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        border-color 0.12s ease,
+        color 0.12s ease;
     }
 
+    .btn-secondary span.icon {
+      font-size: 1.05rem;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      border-color: rgba(248, 250, 252, 0.8);
+      color: #e5e7eb;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-secondary:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.8);
+    }
+
+    /* HERO SIDE - CARD GAMIFIED */
+
     .hero-side {
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.3), rgba(15, 23, 42, 0.96));
+      border-radius: 24px;
+      padding: 18px 18px 16px;
       box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(221, 227, 240, 0.8);
-      font-size: 0.85rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      font-size: 0.9rem;
       color: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-side::before {
+      content: "";
+      position: absolute;
+      inset: -80px -40px auto auto;
+      background: radial-gradient(circle at 50% 50%, rgba(244, 114, 182, 0.4), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
     }
 
     .hero-side strong {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.9rem;
-      color: var(--accent);
+      color: #e5e7eb;
       margin-bottom: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-side strong span {
+      font-size: 1.1rem;
     }
 
     .hero-side ul {
       padding-left: 18px;
       margin: 6px 0 0;
+      position: relative;
+      z-index: 1;
     }
 
+    .hero-side li {
+      margin-bottom: 4px;
+    }
+
+    .hero-side-footer {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-pill-level {
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(22, 163, 74, 0.4));
+      border: 1px solid rgba(74, 222, 128, 0.7);
+      color: #bbf7d0;
+    }
+
+    /* STATISTICI LIVE */
+
+    .stats-section {
+      max-width: 1160px;
+      margin: 0 auto 18px;
+      padding: 0 20px 6px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1000px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: radial-gradient(circle at 0 0, rgba(79, 70, 229, 0.3), rgba(15, 23, 42, 0.96));
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 10px 12px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+      font-size: 0.82rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: attr(data-icon);
+      position: absolute;
+      right: 10px;
+      bottom: -6px;
+      font-size: 2.1rem;
+      opacity: 0.16;
+    }
+
+    .stat-label {
+      color: #9ca3af;
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .stat-foot {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .global-progress {
+      margin-top: 4px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.95));
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 8px 11px 11px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .global-progress::before {
+      content: "🎮 XP bar";
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      font-size: 0.7rem;
+      color: #6b7280;
+      opacity: 0.9;
+    }
+
+    .global-progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .global-progress-title {
+      font-weight: 600;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .global-progress-title span.emoji {
+      font-size: 1rem;
+    }
+
+    .global-progress-bar {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, #020617, #020617);
+      overflow: hidden;
+      box-shadow: inset 0 0 10px rgba(15, 23, 42, 0.9);
+      position: relative;
+    }
+
+    .global-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #4ade80, #a3e635, #facc15, #fb923c);
+      box-shadow:
+        0 0 12px rgba(74, 222, 128, 0.7),
+        0 0 24px rgba(248, 250, 252, 0.3);
+      transition: width 0.2s ease-out;
+      position: relative;
+    }
+
+    .global-progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        45deg,
+        rgba(15, 23, 42, 0.05) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(15, 23, 42, 0.05) 50%,
+        rgba(15, 23, 42, 0.05) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 16px 16px;
+      mix-blend-mode: soft-light;
+    }
+
+    /* MAIN */
+
     main {
-      max-width: 1100px;
+      max-width: 1160px;
       margin: 0 auto 40px;
-      padding: 0 20px 28px;
+      padding: 0 20px 30px;
     }
 
     .section-label {
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-size: 0.75rem;
-      color: var(--muted);
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      color: #6b7280;
       margin-bottom: 6px;
     }
+
+    /* NAV ACTIVITĂȚI */
 
     .activities-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .nav-chip {
       font-size: 0.8rem;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.3), rgba(15, 23, 42, 0.96));
       cursor: pointer;
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition:
+        transform 0.12s ease,
+        box-shadow 0.12s ease,
+        border-color 0.12s ease,
+        background 0.12s ease;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.9);
+    }
+
+    .nav-chip::before {
+      content: "★";
+      font-size: 0.75rem;
+      color: #facc15;
+      opacity: 0.9;
     }
 
     .nav-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      transform: translateY(-1px);
+      border-color: rgba(129, 140, 248, 0.8);
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.96);
+      background: radial-gradient(circle at 0 0, rgba(168, 85, 247, 0.4), rgba(15, 23, 42, 0.98));
     }
 
     .activities-list {
@@ -214,12 +558,25 @@
       gap: 18px;
     }
 
+    /* CARD ACTIVITATE */
+
     .activity {
-      background: var(--bg-card);
+      background: radial-gradient(circle at 0 0, rgba(30, 64, 175, 0.35), rgba(15, 23, 42, 0.96));
       border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(31, 41, 55, 0.9);
       box-shadow: var(--shadow-soft);
       padding: 18px 18px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .activity::after {
+      content: "";
+      position: absolute;
+      inset: auto -60px -80px auto;
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.28), transparent 70%);
+      opacity: 0.8;
+      pointer-events: none;
     }
 
     .activity-header {
@@ -228,17 +585,26 @@
       align-items: flex-start;
       gap: 12px;
       margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
     }
 
     .activity-title {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .activity-title h2 {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .activity-title h2 span.emoji {
+      font-size: 1.1rem;
     }
 
     .activity-meta {
@@ -248,13 +614,14 @@
 
     .badge-step {
       font-size: 0.75rem;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: radial-gradient(circle at 0 0, rgba(251, 146, 60, 0.4), rgba(15, 23, 42, 0.96));
+      color: #fed7aa;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      border: 1px solid rgba(248, 171, 88, 0.85);
     }
 
     .activity-status {
@@ -263,27 +630,90 @@
       gap: 6px;
       font-size: 0.78rem;
       color: var(--muted);
+      background: rgba(15, 23, 42, 0.85);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
-      background: #d1d5db;
+      background: radial-gradient(circle at 30% 30%, #9ca3af 0, #4b5563 50%, #111827 100%);
+      box-shadow: 0 0 6px rgba(148, 163, 184, 0.7);
     }
 
     .status-dot.done {
-      background: var(--success);
+      background: radial-gradient(circle at 30% 30%, #bbf7d0 0, #22c55e 50%, #14532d 100%);
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
     }
 
     .activity-body {
       font-size: 0.9rem;
       color: var(--muted);
+      position: relative;
+      z-index: 1;
     }
 
     .activity-body p {
       margin: 0 0 8px;
     }
+
+    /* PROGRES PE ACTIVITATE – BARĂ MODERNĂ */
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #020617, #020617);
+      overflow: hidden;
+      margin: 6px 0 10px;
+      box-shadow:
+        inset 0 0 10px rgba(15, 23, 42, 0.9),
+        0 12px 26px rgba(15, 23, 42, 0.9);
+      position: relative;
+    }
+
+    .progress-bar::before {
+      content: "Progres activitate";
+      position: absolute;
+      top: -17px;
+      right: 0;
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #a3e635, #facc15, #f97316);
+      box-shadow:
+        0 0 12px rgba(250, 204, 21, 0.9),
+        0 0 22px rgba(250, 204, 21, 0.6);
+      transition: width 0.18s ease-out;
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+        45deg,
+        rgba(15, 23, 42, 0.1) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(15, 23, 42, 0.1) 50%,
+        rgba(15, 23, 42, 0.1) 75%,
+        transparent 75%,
+        transparent
+      );
+      background-size: 14px 14px;
+      mix-blend-mode: soft-light;
+    }
+
+    /* CHECKLIST */
 
     .steps {
       margin: 8px 0 10px;
@@ -301,69 +731,323 @@
 
     .steps input[type="checkbox"] {
       margin-top: 3px;
+      accent-color: #4f46e5;
+      width: 14px;
+      height: 14px;
     }
 
-    .progress-bar {
-      width: 100%;
-      height: 6px;
+    .notes-block {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.35), rgba(15, 23, 42, 0.96));
+      border: 1px dashed rgba(129, 140, 248, 0.8);
+      font-size: 0.85rem;
+    }
+
+    .notes-block h3 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notes-block h3 span {
+      font-size: 1rem;
+    }
+
+    .notes-input {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .notes-input input {
+      flex: 1 1 180px;
+      padding: 6px 8px;
       border-radius: 999px;
-      background: #edf0f7;
-      overflow: hidden;
-      margin: 4px 0 10px;
+      border: 1px solid rgba(129, 140, 248, 0.8);
+      font-size: 0.85rem;
+      outline: none;
+      background: #020617;
+      color: #e5e7eb;
     }
 
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), #38bdf8);
-      transition: width 0.15s ease-out;
+    .notes-input input::placeholder {
+      color: #6b7280;
     }
 
-    details {
-      margin-top: 4px;
-      border-radius: 10px;
-      background: #f9fafb;
-      border: 1px dashed #e5e7eb;
-      padding: 6px 10px;
+    .notes-input button {
+      border-radius: 999px;
+      border: none;
+      padding: 6px 12px;
       font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    details summary {
       cursor: pointer;
-      list-style: none;
+      background: linear-gradient(135deg, #6366f1, #22c55e);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(55, 65, 81, 0.9);
     }
 
-    details summary::-webkit-details-marker {
-      display: none;
+    .notes-input button:hover {
+      filter: brightness(1.05);
     }
+
+    .notes-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-tag {
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, rgba(251, 113, 133, 0.2), rgba(15, 23, 42, 0.96));
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.9);
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* REZULTAT ACTIVITATE – TEXTAREAS */
 
     .result-block {
       margin-top: 10px;
       padding-top: 8px;
-      border-top: 1px dashed #e5e7eb;
+      border-top: 1px dashed rgba(55, 65, 81, 0.9);
       font-size: 0.85rem;
     }
 
     .result-block h3 {
-      margin: 0 0 4px;
-      font-size: 0.9rem;
-      color: var(--accent);
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .result-placeholder {
-      margin: 0;
-      color: var(--muted);
+    .result-block h3 span {
+      font-size: 1rem;
+    }
+
+    .result-line {
+      margin: 4px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .result-label {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .result-textarea {
+      width: 100%;
+      min-height: 40px;
+      resize: vertical;
+      border-radius: 10px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      padding: 6px 8px;
+      font-size: 0.83rem;
+      font-family: inherit;
+      color: #e5e7eb;
+      background: #020617;
+    }
+
+    .result-textarea::placeholder {
+      color: #6b7280;
       font-style: italic;
     }
 
+    /* MOOD */
+
+    .mood-block {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(55, 65, 81, 0.9);
+      font-size: 0.85rem;
+    }
+
+    .mood-block h3 {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mood-block h3 span {
+      font-size: 1rem;
+    }
+
+    .mood-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .mood-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      background: radial-gradient(circle at 0 0, rgba(37, 99, 235, 0.26), rgba(15, 23, 42, 0.96));
+      font-size: 0.8rem;
+      padding: 4px 9px;
+      cursor: pointer;
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mood-btn:hover {
+      border-color: rgba(129, 140, 248, 0.9);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.95);
+    }
+
+    .mood-summary {
+      margin: 0;
+      color: #9ca3af;
+    }
+
+    /* SINTEZĂ */
+
+    .summary-section {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(55, 65, 81, 0.9);
+    }
+
+    .summary-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-title span {
+      font-size: 1.1rem;
+    }
+
+    .summary-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 1000px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .activity-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    .summary-card {
+      background: radial-gradient(circle at 0 0, rgba(129, 140, 248, 0.28), rgba(15, 23, 42, 0.96));
+      border-radius: 16px;
+      border: 1px solid rgba(129, 140, 248, 0.8);
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card::after {
+      content: "🎯";
+      position: absolute;
+      right: 8px;
+      bottom: -4px;
+      font-size: 1.9rem;
+      opacity: 0.18;
+    }
+
+    .summary-card h3 {
+      margin: 0 0 2px;
+      font-size: 0.92rem;
+      color: #e5e7eb;
+    }
+
+    .summary-card .summary-label {
+      color: #cbd5f5;
+      font-size: 0.78rem;
+      margin-bottom: 4px;
+    }
+
+    /* TOP IDEI & MOMENTE */
+
+    .top-ideas-section,
+    .moments-section {
+      margin-top: 18px;
+    }
+
+    .top-ideas-list,
+    .moments-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .top-ideas-list li::marker {
+      color: #f97316;
+    }
+
+    .moments-list li::marker {
+      color: #4ade80;
+    }
+
+    .share-section {
+      margin-top: 22px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 0 0, rgba(59, 130, 246, 0.3), rgba(15, 23, 42, 0.96));
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .copy-status {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
     footer {
-      max-width: 1100px;
+      max-width: 1160px;
       margin: 0 auto 20px;
       padding: 0 20px;
       font-size: 0.76rem;
       color: var(--muted);
-      border-top: 1px dashed #e5e7eb;
+      border-top: 1px dashed rgba(55, 65, 81, 0.9);
       padding-top: 10px;
       display: flex;
       justify-content: space-between;
@@ -371,58 +1055,143 @@
       flex-wrap: wrap;
     }
 
-    @media (max-width: 640px) {
-      .activity-header {
+    /* RESPONSIVE TWEAKS */
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.8rem;
+      }
+
+      .hero-actions {
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="logo-text">EduHack Adjud 2025</div>
+    <div class="logo-text">
+      <div class="logo-icon">🚀</div>
+      EDUHACK ADJUD 2025
+    </div>
     <div class="header-pill">
       <span class="header-dot"></span>
-      <span>Digital Skills for Equal Futures – atelier de o zi</span>
+      <span>Digital Skills for Equal Futures · DigiEduHack · Youth Edition</span>
     </div>
   </header>
 
   <section class="hero">
     <div class="hero-main">
-      <h1>
-        Plan de activități
-        <span>interactiv</span>
-        pentru tineri.
+      <div class="hero-badge">
+        <span class="hero-badge-emoji">🎮</span>
+        EduHack Adjud 2025 · Digital Skills Quest
+      </div>
+      <h1 class="hero-title">
+        O zi de <span class="highlight">joacă serioasă</span>
+        cu viitorul digital.
       </h1>
-      <p>
-        Acest website te ajută, ca facilitator, să parcurgi pas cu pas cele 6 activități din
-        programul <strong>EduHack Adjud 2025 – Digital Skills for Equal Futures</strong>, într-un mod clar,
-        modern și participativ.
+      <p class="hero-subtitle">
+        EduHack Adjud 2025 adună tineri din Vrancea într-un „quest” de o zi în care descoperă competențe digitale,
+        lucrează în echipă, imaginează viitorul și construiesc idei pentru comunități mai incluzive. Fiecare activitate
+        este un nivel, fiecare idee – un power-up pentru lume. 💡
       </p>
+
+      <div class="hero-tags">
+        <span class="tag">
+          <span class="tag-emoji">🧠</span>
+          Cunoaștere & gândire critică
+        </span>
+        <span class="tag">
+          <span class="tag-emoji">🤝</span>
+          Muncă în echipă & colaborare
+        </span>
+        <span class="tag">
+          <span class="tag-emoji">🌍</span>
+          Viitor digital incluziv
+        </span>
+        <span class="tag">
+          <span class="tag-emoji">🎨</span>
+          Creativitate & prototipare
+        </span>
+      </div>
+
       <div class="hero-actions">
         <button class="btn-primary" id="startActivities">
-          Mergem la activități
-          <span>↓</span>
+          <span class="icon">➡️</span>
+          Începem nivelul 1
         </button>
         <button class="btn-secondary" id="scrollToNav">
-          Vezi structura zilei
+          <span class="icon">📜</span>
+          Vezi harta zilei
         </button>
       </div>
     </div>
+
     <aside class="hero-side">
-      <strong>Scopul zilei</strong>
+      <strong><span>🎯</span> Obiectivul programului</strong>
       <ul>
-        <li>tinerii se conectează la tema viitorului digital incluziv;</li>
-        <li>lucrează în echipe diverse și creează soluții curajoase;</li>
-        <li>exersează gândirea critică, creativitatea și colaborarea;</li>
-        <li>își imaginează nu un singur viitor, ci <em>viitoruri posibile</em>.</li>
+        <li>tinerii să înțeleagă ce înseamnă „digital skills for equal futures” în viața lor;</li>
+        <li>să exerseze munca în echipă, ascultarea și co-crearea de soluții pentru comunitate;</li>
+        <li>să descopere cum ar putea arăta viitorul lor în 2035, într-o lume mai conectată și mai echitabilă;</li>
+        <li>să plece acasă cu cel puțin o idee pe care ar vrea să o continue.</li>
       </ul>
+      <div class="hero-side-footer">
+        <div class="hero-pill-level">Nivel: Explorer 👾</div>
+        <span>Fiecare activitate bifată = XP câștigat pentru echipă.</span>
+      </div>
     </aside>
   </section>
 
+  <!-- STATISTICI LIVE -->
+
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card" data-icon="🧑‍💻">
+        <div class="stat-label">Participanți</div>
+        <div class="stat-value">21</div>
+        <div class="stat-foot">tineri 14–20 ani</div>
+      </div>
+      <div class="stat-card" data-icon="🧩">
+        <div class="stat-label">Echipe</div>
+        <div class="stat-value">4</div>
+        <div class="stat-foot">grupuri mixte & diverse</div>
+      </div>
+      <div class="stat-card" data-icon="💡">
+        <div class="stat-label">Idei generate</div>
+        <div class="stat-value" id="global-ideas-count">0</div>
+        <div class="stat-foot">stickere & idei notate pe site</div>
+      </div>
+      <div class="stat-card" data-icon="🏁">
+        <div class="stat-label">Activități finalizate</div>
+        <div class="stat-value" id="global-activities-done">0/6</div>
+        <div class="stat-foot">pe parcursul zilei</div>
+      </div>
+    </div>
+    <div class="global-progress">
+      <div class="global-progress-top">
+        <span class="global-progress-title" id="global-progress-label">
+          <span class="emoji">⚡</span>
+          Progresul zilei: 0%
+        </span>
+        <span style="font-size:0.78rem; color:var(--muted);">
+          Fiecare pas bifat = XP în plus pentru EduHack Adjud 2025.
+        </span>
+      </div>
+      <div class="global-progress-bar">
+        <div class="global-progress-fill" id="global-progress-fill"></div>
+      </div>
+    </div>
+  </section>
+
   <main>
-    <div class="section-label" id="navTop">Structura zilei</div>
+    <div class="section-label" id="navTop">Harta zilei</div>
     <div class="activities-nav" id="scrollToActivities">
       <button class="nav-chip" data-target="act1">1. Introducere & Icebreaker</button>
       <button class="nav-chip" data-target="act2">2. Brainstorming</button>
@@ -438,9 +1207,9 @@
         <div class="activity-header">
           <div class="activity-title">
             <span class="badge-step">Activitatea 1 · 09:30 – 10:00</span>
-            <h2>Introducere interactivă și icebreaker</h2>
+            <h2><span class="emoji">👋</span> Introducere interactivă și icebreaker</h2>
             <div class="activity-meta">
-              Scop: conectare, energie, intrare în tema „viitor digital incluziv”.
+              Scop: conectare, energie, intrare în tema viitorului digital incluziv.
             </div>
           </div>
           <div class="activity-status">
@@ -451,9 +1220,8 @@
 
         <div class="activity-body">
           <p>
-            Îi întâmpini pe tineri, setezi contextul EduHack Adjud 2025 și îi ajuți să se
-            cunoască printr-un joc simplu legat de „viitor digital”. Folosești cartonul mare
-            pentru „cuvântul viitorului” și prezentările în perechi.
+            Participanții se cunosc, se conectează la tema zilei și contribuie cu primul lor cuvânt despre
+            „viitor digital”.
           </p>
 
           <div class="progress-bar">
@@ -464,46 +1232,56 @@
             <li>
               <input type="checkbox" id="a1s1" />
               <label for="a1s1">
-                Am salutat grupul și am explicat pe scurt tema <strong>Digital Skills for Equal Futures</strong>.
+                Tema zilei a fost prezentată: Digital Skills for Equal Futures.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a1s2" />
               <label for="a1s2">
-                Am făcut exercițiul „Cuvântul viitorului” și am notat cuvintele pe cartonul mare.
+                Exercițiul „Cuvântul viitorului” a fost realizat și cuvintele au fost notate pe cartonul mare.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a1s3" />
               <label for="a1s3">
-                Participanții au lucrat în perechi: talent digital + aspirație pentru viitor și
-                s-au prezentat în plen.
+                Participanții au lucrat în perechi: talent digital + aspirație pentru viitor și s-au prezentat în plen.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a1s4" />
               <label for="a1s4">
-                Am format 4 echipe mixte (vârstă, medii) și am distribuit cartoanele și materialele.
+                Au fost formate 4 echipe mixte și s-au distribuit cartoanele și materialele.
               </label>
             </li>
           </ul>
 
-          <details>
-            <summary>Sugestii de formulări pentru facilitator</summary>
-            <p>
-              „Viitorul digital nu urmează neapărat o linie dreaptă din prezent. Azi vă invit să gândim
-              îndrăzneț, în afara tiparelor.”<br />
-              „Spune primul cuvânt care îți vine în minte când auzi <em>viitor digital</em> – orice e binevenit.”
-            </p>
-          </details>
+          <div class="notes-block">
+            <h3><span>💬</span> Răspunsuri & idei din echipe</h3>
+            <div class="notes-input">
+              <input id="notes-input-1" type="text" placeholder="Ex.: «Curaj digital», «Egalitate de șanse»..." />
+              <button type="button" data-activity="1" class="btn-add-note">Adaugă</button>
+            </div>
+            <div class="notes-tags" id="notes-tags-1"></div>
+          </div>
 
           <div class="result-block">
-            <h3>Rezultatul activității</h3>
-            <p class="result-placeholder">
-              Aici poți descrie, după eveniment, ce a ieșit: exemple de cuvinte alese, tipuri de talente
-              digitale identificate, atmosfera creată etc. <br />
-              <strong>Editează acest text direct în HTML cu formularea ta.</strong>
-            </p>
+            <h3><span>📌</span> Rezultatul activității</h3>
+            <div class="result-line">
+              <span class="result-label">Problema / întrebarea:</span>
+              <textarea class="result-textarea" id="res-q-1" placeholder="Ex.: Cum putem crea un viitor digital mai echitabil pentru tinerii din comunitățile vulnerabile?"></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Idei principale apărute:</span>
+              <textarea class="result-textarea" id="res-ideas-1" placeholder="Ex.: Acces la echipamente, mentorat, laboratoare digitale mobile, cursuri de competențe digitale..."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Ce au ales echipele mai departe:</span>
+              <textarea class="result-textarea" id="res-choice-1" placeholder="Ex.: Fiecare echipă a ales să lucreze pe câte o temă (hub digital, aplicație mobilă, program de mentorat etc.)."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Next step / ce ducem mai departe:</span>
+              <textarea class="result-textarea" id="res-next-1" placeholder="Ex.: Vom folosi aceste idei ca punct de pornire pentru brainstorming și prototipare."></textarea>
+            </div>
           </div>
         </div>
       </section>
@@ -513,7 +1291,7 @@
         <div class="activity-header">
           <div class="activity-title">
             <span class="badge-step">Activitatea 2 · 10:00 – 11:00</span>
-            <h2>Brainstorming creativ în echipe</h2>
+            <h2><span class="emoji">🧩</span> Brainstorming creativ în echipe</h2>
             <div class="activity-meta">
               Scop: identificarea problemelor și generarea de idei pentru un viitor digital incluziv.
             </div>
@@ -526,9 +1304,8 @@
 
         <div class="activity-body">
           <p>
-            Fiecare echipă pornește de la o întrebare largă (ex. „Cum putem asigura șanse digitale egale
-            pentru toți tinerii?”) și construiește un mozaic de idei pe carton, apoi selectează o direcție
-            principală pe care o va dezvolta.
+            Fiecare echipă pornește de la o întrebare largă și construiește un mozaic de idei pe carton,
+            apoi selectează o direcție principală pe care o va dezvolta.
           </p>
 
           <div class="progress-bar">
@@ -539,19 +1316,19 @@
             <li>
               <input type="checkbox" id="a2s1" />
               <label for="a2s1">
-                Am formulat provocarea de pornire pentru fiecare echipă (întrebarea broad).
+                Provocarea de pornire pentru fiecare echipă a fost formulată.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a2s2" />
               <label for="a2s2">
-                Am reamintit regulile de brainstorming (fără critică, multe idei, construim pe ideile altora).
+                Regulile de brainstorming au fost reamintite (fără critică, multe idei, construim pe ideile altora).
               </label>
             </li>
             <li>
               <input type="checkbox" id="a2s3" />
               <label for="a2s3">
-                Echipele au generat idei pe stickere colorate și le-au lipit pe carton (probleme, nevoi, soluții).
+                Echipele au generat idei pe stickere colorate și le-au lipit pe carton.
               </label>
             </li>
             <li>
@@ -563,32 +1340,44 @@
             <li>
               <input type="checkbox" id="a2s5" />
               <label for="a2s5">
-                Prin vot cu stickere, echipa a ales o idee principală / direcție centrală.
+                Prin vot cu stickere, fiecare echipă a ales o idee principală / direcție centrală.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a2s6" />
               <label for="a2s6">
-                (Opțional) Fiecare echipă a anunțat pe scurt în plen ideea pe care o va dezvolta.
+                Fiecare echipă a prezentat pe scurt în plen ideea pe care o va dezvolta.
               </label>
             </li>
           </ul>
 
-          <details>
-            <summary>Accent pe gândire neliniară</summary>
-            <p>
-              Încurajează-le ideile de tip „leapfrogging”: să nu copieze doar ce există, ci să sară direct
-              la variante mai curajoase pentru 2030–2035.
-            </p>
-          </details>
+          <div class="notes-block">
+            <h3><span>💬</span> Răspunsuri & idei din echipe</h3>
+            <div class="notes-input">
+              <input id="notes-input-2" type="text" placeholder="Ex.: «Laborator mobil în sate», «Hub digital»..." />
+              <button type="button" data-activity="2" class="btn-add-note">Adaugă</button>
+            </div>
+            <div class="notes-tags" id="notes-tags-2"></div>
+          </div>
 
           <div class="result-block">
-            <h3>Rezultatul activității</h3>
-            <p class="result-placeholder">
-              Aici poți nota principalele teme apărute (ex. acces la internet în sate, hub-uri digitale,
-              programe pentru fete în STEM) și titlurile ideilor alese de echipe. <br />
-              <strong>Editează secțiunea în cod cu rezultatele reale.</strong>
-            </p>
+            <h3><span>📌</span> Rezultatul activității</h3>
+            <div class="result-line">
+              <span class="result-label">Problema / întrebarea:</span>
+              <textarea class="result-textarea" id="res-q-2" placeholder="Ex.: Ce probleme digitale întâlnesc tinerii din Vrancea în accesul la educație și oportunități?"></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Idei principale apărute:</span>
+              <textarea class="result-textarea" id="res-ideas-2" placeholder="Ex.: Lipsa internetului stabil, lipsa spațiilor de învățare, lipsa mentorilor, lipsa modelelor feminine în tech..."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Ce au ales echipele mai departe:</span>
+              <textarea class="result-textarea" id="res-choice-2" placeholder="Ex.: Echipele au ales câteva idei-vedetă pe care să le transforme în soluții concrete."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Next step / ce ducem mai departe:</span>
+              <textarea class="result-textarea" id="res-next-2" placeholder="Ex.: Ideile selectate vor fi transformate în scenarii de viitor și prototipuri."></textarea>
+            </div>
           </div>
         </div>
       </section>
@@ -598,9 +1387,9 @@
         <div class="activity-header">
           <div class="activity-title">
             <span class="badge-step">Activitatea 3 · 11:15 – 12:15</span>
-            <h2>Joc de vizualizare a viitorului digital</h2>
+            <h2><span class="emoji">🔮</span> Joc de vizualizare a viitorului digital</h2>
             <div class="activity-meta">
-              Scop: scenarii de viitor (2035), roluri și impactul soluțiilor asupra comunității.
+              Scop: scenarii de viitor (2035), roluri și impact asupra comunității.
             </div>
           </div>
           <div class="activity-status">
@@ -611,8 +1400,8 @@
 
         <div class="activity-body">
           <p>
-            Echipele „călătoresc” în anul 2035 și creează o știre sau o scenetă despre cum arată lumea
-            în care soluția lor a avut succes. Se evidențiază beneficiarii și competențele digitale cheie.
+            Echipele își imaginează că sunt în anul 2035 și creează o știre sau o scenă despre cum arată
+            lumea în care soluția lor a avut succes.
           </p>
 
           <div class="progress-bar">
@@ -623,13 +1412,13 @@
             <li>
               <input type="checkbox" id="a3s1" />
               <label for="a3s1">
-                Am explicat jocul: suntem în 2035, soluția este implementată – cum arată lumea?
+                Jocul a fost explicat: suntem în 2035, soluția este implementată – cum arată lumea?
               </label>
             </li>
             <li>
               <input type="checkbox" id="a3s2" />
               <label for="a3s2">
-                Echipele au distribuit roluri (reporter, beneficiar, inițiator / dezvoltator etc.).
+                Echipele au distribuit roluri (reporter, beneficiar, inițiator / dezvoltator).
               </label>
             </li>
             <li>
@@ -641,32 +1430,44 @@
             <li>
               <input type="checkbox" id="a3s4" />
               <label for="a3s4">
-                Fiecare echipă a prezentat neformal scenariul (explicând desenul sau jucând o scenetă).
+                Fiecare echipă a prezentat scenariul în fața celorlalți.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a3s5" />
               <label for="a3s5">
-                Am tras împreună concluzii despre competențele digitale și tipurile de viitor imaginate.
+                Au fost formulate concluzii despre competențele digitale și tipurile de viitor imaginate.
               </label>
             </li>
           </ul>
 
-          <details>
-            <summary>Fir narativ sugerat</summary>
-            <p>
-              „Reporterul” din 2035 intervievează un tânăr beneficiar și pe inițiatorul proiectului. Întrebări
-              posibile: „Cum ți-a schimbat viața soluția?”, „Ce a fost nevoie să învățați ca să ajungeți aici?”.
-            </p>
-          </details>
+          <div class="notes-block">
+            <h3><span>💬</span> Răspunsuri & idei din echipe</h3>
+            <div class="notes-input">
+              <input id="notes-input-3" type="text" placeholder="Ex.: «Știre TV 2035», «Sat conectat la fibră»..." />
+              <button type="button" data-activity="3" class="btn-add-note">Adaugă</button>
+            </div>
+            <div class="notes-tags" id="notes-tags-3"></div>
+          </div>
 
           <div class="result-block">
-            <h3>Rezultatul activității</h3>
-            <p class="result-placeholder">
-              Poți povesti aici 2–3 exemple de scenarii memorabile: cum arătau ziarele din viitor, ce
-              mesaje-cheie au apărut, ce competențe digitale au fost recurente. <br />
-              <strong>Personalizează textul direct în HTML.</strong>
-            </p>
+            <h3><span>📌</span> Rezultatul activității</h3>
+            <div class="result-line">
+              <span class="result-label">Problema / întrebarea:</span>
+              <textarea class="result-textarea" id="res-q-3" placeholder="Ex.: Cum ar arăta comunitatea în 2035 dacă soluțiile noastre ar fi implementate cu succes?"></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Idei principale apărute:</span>
+              <textarea class="result-textarea" id="res-ideas-3" placeholder="Ex.: Licee conectate, laboratoare moderne, joburi în IT la nivel local, servicii publice digitalizate..."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Ce au ales echipele mai departe:</span>
+              <textarea class="result-textarea" id="res-choice-3" placeholder="Ex.: Echipele au ales scenariile pe care vor să le transforme în prototipuri."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Next step / ce ducem mai departe:</span>
+              <textarea class="result-textarea" id="res-next-3" placeholder="Ex.: Vom traduce aceste scenarii în desene, aplicații și concepte concrete în prototipare."></textarea>
+            </div>
           </div>
         </div>
       </section>
@@ -676,9 +1477,9 @@
         <div class="activity-header">
           <div class="activity-title">
             <span class="badge-step">Activitatea 4 · 13:15 – 14:45</span>
-            <h2>Atelier de prototipare pe carton</h2>
+            <h2><span class="emoji">🛠️</span> Atelier de prototipare pe carton</h2>
             <div class="activity-meta">
-              Scop: transformarea ideii într-un prototip vizual clar, pregătit pentru prezentare.
+              Scop: transformarea ideii într-un prototip vizual clar.
             </div>
           </div>
           <div class="activity-status">
@@ -689,9 +1490,8 @@
 
         <div class="activity-body">
           <p>
-            Echipele își transformă ideile în prototipuri vizuale: interfețe de aplicații, diagrame de
-            programe educaționale sau schițe de laboratoare digitale mobile – folosind carton, stickere și
-            cuvinte-cheie.
+            Echipele transformă ideile în prototipuri vizuale: interfețe de aplicații, diagrame de
+            programe educaționale sau schițe de spații și soluții digitale.
           </p>
 
           <div class="progress-bar">
@@ -708,46 +1508,56 @@
             <li>
               <input type="checkbox" id="a4s2" />
               <label for="a4s2">
-                Au planificat ce elemente esențiale trebuie incluse în prototip (problema, componente,
-                utilizatori, impact).
+                Au planificat elementele esențiale ale prototipului (problema, componente, utilizatori, impact).
               </label>
             </li>
             <li>
               <input type="checkbox" id="a4s3" />
               <label for="a4s3">
-                Au realizat desenul / schema prototipului pe carton (interfață, program, spațiu fizic etc.).
+                Au realizat desenul / schema prototipului pe carton.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a4s4" />
               <label for="a4s4">
-                Au făcut un schimb scurt de feedback între echipe (1 minut / echipă) și au primit idei noi.
+                A avut loc un schimb scurt de feedback între echipe.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a4s5" />
               <label for="a4s5">
-                Au ajustat și finalizat prototipul, clarificând: ce face, cum funcționează, cine îl folosește,
-                ce impact are.
+                Prototipurile au fost ajustate și finalizate.
               </label>
             </li>
           </ul>
 
-          <details>
-            <summary>Elemente de prototip de urmărit</summary>
-            <p>
-              Încurajează-i să includă: numele soluției ca titlu, săgeți pentru flux, iconițe pentru roluri și
-              câteva cuvinte-cheie lângă elementele importante.
-            </p>
-          </details>
+          <div class="notes-block">
+            <h3><span>💬</span> Răspunsuri & idei din echipe</h3>
+            <div class="notes-input">
+              <input id="notes-input-4" type="text" placeholder="Ex.: «App pentru mentorat», «Bus digital mobil»..." />
+              <button type="button" data-activity="4" class="btn-add-note">Adaugă</button>
+            </div>
+            <div class="notes-tags" id="notes-tags-4"></div>
+          </div>
 
           <div class="result-block">
-            <h3>Rezultatul activității</h3>
-            <p class="result-placeholder">
-              Aici poți descrie tipurile de prototipuri realizate de echipe, ce soluții au apărut (ex. laborator
-              mobil, platformă de mentorat, centru comunitar etc.). <br />
-              <strong>Înlocuiește cu exemplele reale după eveniment.</strong>
-            </p>
+            <h3><span>📌</span> Rezultatul activității</h3>
+            <div class="result-line">
+              <span class="result-label">Problema / întrebarea:</span>
+              <textarea class="result-textarea" id="res-q-4" placeholder="Ex.: Ce problemă concretă vrea să rezolve prototipul nostru?"></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Idei principale apărute:</span>
+              <textarea class="result-textarea" id="res-ideas-4" placeholder="Ex.: Tipuri de utilizatori, funcționalități cheie, contextul în care se folosește soluția..."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Ce au ales echipele mai departe:</span>
+              <textarea class="result-textarea" id="res-choice-4" placeholder="Ex.: Varianta de prototip prezentată mai târziu (aplicație, program, hub fizic etc.)."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Next step / ce ducem mai departe:</span>
+              <textarea class="result-textarea" id="res-next-4" placeholder="Ex.: Folosim prototipurile ca bază pentru prezentările finale și pentru discuții cu partenerii."></textarea>
+            </div>
           </div>
         </div>
       </section>
@@ -757,9 +1567,9 @@
         <div class="activity-header">
           <div class="activity-title">
             <span class="badge-step">Activitatea 5 · 15:00 – 16:00</span>
-            <h2>Prezentarea finală a ideilor</h2>
+            <h2><span class="emoji">📣</span> Prezentarea finală a ideilor</h2>
             <div class="activity-meta">
-              Scop: exersarea pitch-ului, celebrarea creativității și evidențierea impactului.
+              Scop: prezentarea soluțiilor și evidențierea impactului.
             </div>
           </div>
           <div class="activity-status">
@@ -770,8 +1580,8 @@
 
         <div class="activity-body">
           <p>
-            Echipele prezintă în 5 minute problema, soluția, prototipul și impactul. Publicul poate pune
-            întrebări, iar tu poți oferi feedback constructiv și badge-uri simbolice.
+            Echipele prezintă în câteva minute problema, soluția, prototipul și impactul pe care îl
+            propun pentru comunitate.
           </p>
 
           <div class="progress-bar">
@@ -782,51 +1592,62 @@
             <li>
               <input type="checkbox" id="a5s1" />
               <label for="a5s1">
-                Am stabilit ordinea prezentărilor și am încurajat ascultarea activă și notarea întrebărilor.
+                Ordinea prezentărilor a fost stabilită, iar publicul a fost invitat să asculte activ.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a5s2" />
               <label for="a5s2">
-                Fiecare echipă a prezentat problema, soluția și prototipul (≈5 minute / echipă).
+                Fiecare echipă a prezentat problema, soluția și prototipul.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a5s3" />
               <label for="a5s3">
-                Am evidențiat originalitatea și modul în care soluția reduce inegalitățile digitale.
+                A fost evidențiat modul în care soluțiile propuse reduc inegalitățile digitale.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a5s4" />
               <label for="a5s4">
-                După fiecare prezentare, au existat 2–3 minute de întrebări și feedback.
+                După fiecare prezentare au existat întrebări și feedback.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a5s5" />
               <label for="a5s5">
-                Am oferit apreciere publică / badge-uri simbolice (ex. cel mai mare impact social, cea mai
-                creativă idee).
+                Au fost oferite aprecieri și recunoaștere pentru contribuția echipelor.
               </label>
             </li>
           </ul>
 
-          <details>
-            <summary>Exemplu de deschidere pentru pitch</summary>
-            <p>
-              „În comunitatea noastră, mulți tineri nu au acces la... Soluția noastră propune să schimbăm
-              acest lucru prin...” – apoi arată prototipul și explică beneficiile.
-            </p>
-          </details>
+          <div class="notes-block">
+            <h3><span>💬</span> Răspunsuri & idei din echipe</h3>
+            <div class="notes-input">
+              <input id="notes-input-5" type="text" placeholder="Ex.: numele soluțiilor, mesaje-cheie..." />
+              <button type="button" data-activity="5" class="btn-add-note">Adaugă</button>
+            </div>
+            <div class="notes-tags" id="notes-tags-5"></div>
+          </div>
 
           <div class="result-block">
-            <h3>Rezultatul activității</h3>
-            <p class="result-placeholder">
-              Notează aici ce idei au impresionat cel mai mult, eventual câștigătorii sau reacțiile
-              participanților / invitaților. <br />
-              <strong>Este spațiul tău pentru concluziile de prezentare.</strong>
-            </p>
+            <h3><span>📌</span> Rezultatul activității</h3>
+            <div class="result-line">
+              <span class="result-label">Problema / întrebarea:</span>
+              <textarea class="result-textarea" id="res-q-5" placeholder="Ex.: Ce problemă principală prezintă fiecare echipă și de ce contează pentru comunitate?"></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Idei principale apărute:</span>
+              <textarea class="result-textarea" id="res-ideas-5" placeholder="Ex.: Tipuri de soluții prezentate, elemente inovatoare, perspective noi asupra viitorului digital."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Ce au ales echipele mai departe:</span>
+              <textarea class="result-textarea" id="res-choice-5" placeholder="Ex.: Ideile pe care ar vrea să le continue după eveniment (club, proiect, program pilot)."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Next step / ce ducem mai departe:</span>
+              <textarea class="result-textarea" id="res-next-5" placeholder="Ex.: Ce proiecte pot fi propuse partenerilor și sponsorilor pe baza acestor prezentări."></textarea>
+            </div>
           </div>
         </div>
       </section>
@@ -836,9 +1657,9 @@
         <div class="activity-header">
           <div class="activity-title">
             <span class="badge-step">Activitatea 6 · 16:00 – 16:15</span>
-            <h2>Încheiere și reflecție finală</h2>
+            <h2><span class="emoji">🌈</span> Încheiere și reflecție finală</h2>
             <div class="activity-meta">
-              Scop: consolidarea experienței, feedback și motivație pentru pașii următori.
+              Scop: consolidarea experienței și formularea unor idei pentru viitor.
             </div>
           </div>
           <div class="activity-status">
@@ -849,9 +1670,8 @@
 
         <div class="activity-body">
           <p>
-            În cerc, fiecare participant împărtășește un lucru care i-a plăcut și o idee nouă despre
-            viitorul digital incluziv. Închei cu un mesaj inspirațional și, dacă există timp, cu o fotografie
-            de grup.
+            Participanții împărtășesc câte un lucru care le-a plăcut, o idee nouă despre viitorul
+            digital și o direcție în care vor să continue.
           </p>
 
           <div class="progress-bar">
@@ -862,7 +1682,7 @@
             <li>
               <input type="checkbox" id="a6s1" />
               <label for="a6s1">
-                Am format cercul feedback-ului / am folosit „obiectul magic” pentru a da cuvântul pe rând.
+                A fost creat un moment de reflecție în grup (în cerc sau format similar).
               </label>
             </li>
             <li>
@@ -874,41 +1694,160 @@
             <li>
               <input type="checkbox" id="a6s3" />
               <label for="a6s3">
-                Am încheiat cu un mesaj de inspirație și încurajare pentru a continua inițiativele.
+                A fost transmis un mesaj de încheiere și încurajare pentru pașii următori.
               </label>
             </li>
             <li>
               <input type="checkbox" id="a6s4" />
               <label for="a6s4">
-                Am făcut o fotografie de grup / un moment de celebrare și networking final.
+                A existat un moment final de celebrare (fotografie de grup, saluturi, networking).
               </label>
             </li>
           </ul>
 
-          <details>
-            <summary>Mesaj de încheiere posibil</summary>
-            <p>
-              „Dacă ne plac imaginile despre cum ar putea să fie digitalizarea, vom începe să facem lucruri
-              care ne duc în acea direcție. Azi ați creat exact astfel de imagini – nu opriți aici.”
+          <div class="notes-block">
+            <h3><span>💬</span> Răspunsuri & idei din echipe</h3>
+            <div class="notes-input">
+              <input id="notes-input-6" type="text" placeholder="Ex.: «Ce iau cu mine după azi...»" />
+              <button type="button" data-activity="6" class="btn-add-note">Adaugă</button>
+            </div>
+            <div class="notes-tags" id="notes-tags-6"></div>
+          </div>
+
+          <div class="mood-block">
+            <h3><span>🧭</span> Starea grupului</h3>
+            <div class="mood-buttons">
+              <button type="button" class="mood-btn" data-mood="curios">🙂 Curioși</button>
+              <button type="button" class="mood-btn" data-mood="entuziasmat">😍 Entuziasmați</button>
+              <button type="button" class="mood-btn" data-mood="wow">🤯 Provocați</button>
+            </div>
+            <p class="mood-summary" id="mood-summary">
+              Nu a fost încă înregistrată starea grupului.
             </p>
-          </details>
+          </div>
 
           <div class="result-block">
-            <h3>Rezultatul activității</h3>
-            <p class="result-placeholder">
-              Aici poți scrie ce ai observat la final: starea de spirit, ideile-cheie împărtășite, cum au
-              reacționat tinerii, ce își doresc „pe mai departe”. <br />
-              <strong>Editează cu observațiile tale după eveniment.</strong>
-            </p>
+            <h3><span>📌</span> Rezultatul activității</h3>
+            <div class="result-line">
+              <span class="result-label">Problema / întrebarea:</span>
+              <textarea class="result-textarea" id="res-q-6" placeholder="Ex.: Ce a însemnat pentru noi această zi de EduHack?"></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Idei principale apărute:</span>
+              <textarea class="result-textarea" id="res-ideas-6" placeholder="Ex.: Ce au spus tinerii că au învățat, ce i-a surprins, ce și-ar dori să continue."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Ce au ales echipele mai departe:</span>
+              <textarea class="result-textarea" id="res-choice-6" placeholder="Ex.: Dacă și-au exprimat dorința de a continua în club, proiect, voluntariat etc."></textarea>
+            </div>
+            <div class="result-line">
+              <span class="result-label">Next step / ce ducem mai departe:</span>
+              <textarea class="result-textarea" id="res-next-6" placeholder="Ex.: Ce pași intenționați să faceți după EduHack (întâlniri, proiecte, propuneri către parteneri)."></textarea>
+            </div>
           </div>
         </div>
       </section>
     </div>
+
+    <!-- SINTEZA ZILEI -->
+    <section class="summary-section" id="summary">
+      <h2 class="summary-title">
+        <span>📊</span>
+        Sinteza zilei EduHack
+      </h2>
+      <p class="summary-sub">
+        Vedere rapidă a programului: câți pași sunt bifați și câte idei au fost notate pentru fiecare activitate.
+      </p>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h3>Activitatea 1</h3>
+          <div class="summary-label">Introducere & Icebreaker</div>
+          <div><strong id="summary-progress-1">0/4</strong> pași bifați</div>
+          <div><strong id="summary-notes-1">0</strong> idei notate</div>
+        </div>
+        <div class="summary-card">
+          <h3>Activitatea 2</h3>
+          <div class="summary-label">Brainstorming</div>
+          <div><strong id="summary-progress-2">0/6</strong> pași bifați</div>
+          <div><strong id="summary-notes-2">0</strong> idei notate</div>
+        </div>
+        <div class="summary-card">
+          <h3>Activitatea 3</h3>
+          <div class="summary-label">Viitorul 2035</div>
+          <div><strong id="summary-progress-3">0/5</strong> pași bifați</div>
+          <div><strong id="summary-notes-3">0</strong> idei notate</div>
+        </div>
+        <div class="summary-card">
+          <h3>Activitatea 4</h3>
+          <div class="summary-label">Prototipare</div>
+          <div><strong id="summary-progress-4">0/5</strong> pași bifați</div>
+          <div><strong id="summary-notes-4">0</strong> idei notate</div>
+        </div>
+        <div class="summary-card">
+          <h3>Activitatea 5</h3>
+          <div class="summary-label">Prezentări</div>
+          <div><strong id="summary-progress-5">0/5</strong> pași bifați</div>
+          <div><strong id="summary-notes-5">0</strong> idei notate</div>
+        </div>
+        <div class="summary-card">
+          <h3>Activitatea 6</h3>
+          <div class="summary-label">Reflecție finală</div>
+          <div><strong id="summary-progress-6">0/4</strong> pași bifați</div>
+          <div><strong id="summary-notes-6">0</strong> idei notate</div>
+        </div>
+      </div>
+
+      <section class="top-ideas-section">
+        <h2 class="summary-title">
+          <span>🏆</span>
+          Top 5 idei ale zilei
+        </h2>
+        <p class="summary-sub">
+          Alege ideile pe care vrei să le duci mai departe către parteneri, sponsori sau comunitate.
+        </p>
+        <div class="notes-input">
+          <input id="top-idea-input" type="text" placeholder="Ex.: «Hub digital mobil pentru satele din Vrancea»" />
+          <button type="button" id="addTopIdea">Adaugă idee</button>
+        </div>
+        <ol id="top-ideas-list" class="top-ideas-list">
+          <!-- se umple dinamic; max. 5 idei -->
+        </ol>
+        <p class="summary-sub" style="font-size:0.78rem; margin-top:6px;">
+          Poți adăuga maximum 5 idei. Ele devin lista ta finală pentru rapoarte și prezentări.
+        </p>
+      </section>
+
+      <section class="moments-section">
+        <h2 class="summary-title">
+          <span>📸</span>
+          Momente cheie din zi
+        </h2>
+        <p class="summary-sub">
+          Notează câteva momente sau citate care arată energia și impactul EduHack Adjud 2025.
+        </p>
+        <div class="notes-input">
+          <input id="moment-input" type="text" placeholder="Ex.: «O elevă de clasa a IX-a: “Mi-aș dori un hub digital în satul meu.”»" />
+          <button type="button" id="addMoment">Adaugă moment</button>
+        </div>
+        <ul id="moments-list" class="moments-list">
+          <!-- se umple dinamic -->
+        </ul>
+      </section>
+
+      <section class="share-section">
+        <p>📤 Distribuie această pagină colegilor, profesorilor sau partenerilor.</p>
+        <button type="button" id="copyLinkBtn" class="btn-secondary">
+          <span class="icon">🔗</span>
+          Copiază linkul paginii
+        </button>
+        <span id="copyLinkStatus" class="copy-status"></span>
+      </section>
+    </section>
   </main>
 
   <footer>
     <span>EduHack Adjud 2025 – Digital Skills for Equal Futures</span>
-    <span>Design inspirat de formatul programelor europene și Erasmus+.</span>
+    <span>Design de tip „quest” pentru tineri · Inspirat de inițiative europene de educație digitală.</span>
   </footer>
 
   <script>
@@ -916,6 +1855,13 @@
       const startBtn = document.getElementById("startActivities");
       const navBtn = document.getElementById("scrollToNav");
       const navTop = document.getElementById("navTop");
+
+      const globalProgressFill = document.getElementById("global-progress-fill");
+      const globalProgressLabel = document.getElementById("global-progress-label");
+      const globalActivitiesDoneLabel = document.getElementById("global-activities-done");
+      const globalIdeasLabel = document.getElementById("global-ideas-count");
+
+      const activityStats = {};
 
       function smoothScrollTo(el) {
         if (!el) return;
@@ -933,7 +1879,6 @@
         navBtn.addEventListener("click", () => smoothScrollTo(navTop));
       }
 
-      // Navigație prin chip-uri
       document.querySelectorAll(".nav-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
           const targetId = chip.getAttribute("data-target");
@@ -942,7 +1887,66 @@
         });
       });
 
-      // Funcție generică pentru progres & status
+      function updateGlobalStats() {
+        let totalSteps = 0;
+        let totalChecked = 0;
+        let actsTotal = 0;
+        let actsDone = 0;
+
+        Object.keys(activityStats).forEach((key) => {
+          const st = activityStats[key];
+          totalSteps += st.total;
+          totalChecked += st.checked;
+          actsTotal++;
+          if (st.total > 0 && st.checked === st.total) {
+            actsDone++;
+          }
+        });
+
+        const percent = totalSteps > 0 ? Math.round((totalChecked / totalSteps) * 100) : 0;
+
+        if (globalProgressFill) {
+          globalProgressFill.style.width = percent + "%";
+        }
+        if (globalProgressLabel) {
+          globalProgressLabel.textContent = "⚡ Progresul zilei: " + percent + "%";
+        }
+        if (globalActivitiesDoneLabel) {
+          globalActivitiesDoneLabel.textContent = actsDone + "/" + actsTotal;
+        }
+      }
+
+      function updateSummaryProgress(activityNumber, checked, total) {
+        const el = document.getElementById("summary-progress-" + activityNumber);
+        if (el) {
+          el.textContent = checked + "/" + total;
+        }
+      }
+
+      function updateGlobalIdeasFromSummary() {
+        let totalIdeas = 0;
+        for (let i = 1; i <= 6; i++) {
+          const el = document.getElementById("summary-notes-" + i);
+          if (el) {
+            const val = parseInt(el.textContent, 10);
+            if (!isNaN(val)) totalIdeas += val;
+          }
+        }
+        if (globalIdeasLabel) {
+          globalIdeasLabel.textContent = totalIdeas;
+        }
+      }
+
+      function updateSummaryNotes(activityNumber) {
+        const tagsContainer = document.getElementById("notes-tags-" + activityNumber);
+        const el = document.getElementById("summary-notes-" + activityNumber);
+        if (tagsContainer && el) {
+          const count = tagsContainer.querySelectorAll(".note-tag").length;
+          el.textContent = count;
+        }
+        updateGlobalIdeasFromSummary();
+      }
+
       function setupActivity(activityNumber, stepIds) {
         const statusDot = document.getElementById("status" + activityNumber);
         const statusLabel = document.getElementById("statusLabel" + activityNumber);
@@ -962,27 +1966,169 @@
           }
           if (checked === total && total > 0) {
             statusDot && statusDot.classList.add("done");
-            if (statusLabel) statusLabel.textContent = "Complet";
+            if (statusLabel) statusLabel.textContent = "Complet ✅";
           } else if (checked > 0) {
             statusDot && statusDot.classList.remove("done");
-            if (statusLabel) statusLabel.textContent = "În progres";
+            if (statusLabel) statusLabel.textContent = "În progres ⏳";
           } else {
             statusDot && statusDot.classList.remove("done");
             if (statusLabel) statusLabel.textContent = "În curs";
           }
+
+          activityStats[activityNumber] = { checked, total };
+          updateSummaryProgress(activityNumber, checked, total);
+          updateGlobalStats();
         }
 
         checkboxes.forEach((cb) => cb.addEventListener("change", update));
-        update(); // inițial
+        update();
       }
 
-      // Legăm fiecare activitate de check-list-ul ei
+      function setupNotes(activityNumber) {
+        const input = document.getElementById("notes-input-" + activityNumber);
+        const btn = document.querySelector(".btn-add-note[data-activity='" + activityNumber + "']");
+        const container = document.getElementById("notes-tags-" + activityNumber);
+
+        if (!input || !btn || !container) return;
+
+        function addNote() {
+          const value = (input.value || "").trim();
+          if (!value) return;
+          const span = document.createElement("span");
+          span.className = "note-tag";
+          span.textContent = value;
+          container.appendChild(span);
+          input.value = "";
+          updateSummaryNotes(activityNumber);
+        }
+
+        btn.addEventListener("click", addNote);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            addNote();
+          }
+        });
+
+        updateSummaryNotes(activityNumber);
+      }
+
+      function setupMood() {
+        const moodSummary = document.getElementById("mood-summary");
+        const buttons = document.querySelectorAll(".mood-btn");
+        if (!moodSummary || !buttons.length) return;
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const mood = btn.getAttribute("data-mood");
+            let text = "";
+            if (mood === "curios") {
+              text = "Starea grupului: 🙂 curioși și deschiși la idei noi.";
+            } else if (mood === "entuziasmat") {
+              text = "Starea grupului: 😍 entuziasmați și plini de energie.";
+            } else {
+              text = "Starea grupului: 🤯 provocați și dornici să continue să învețe.";
+            }
+            moodSummary.textContent = text;
+          });
+        });
+      }
+
+      function setupShare() {
+        const copyBtn = document.getElementById("copyLinkBtn");
+        const statusEl = document.getElementById("copyLinkStatus");
+        if (!copyBtn || !statusEl) return;
+
+        copyBtn.addEventListener("click", async () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(window.location.href);
+              statusEl.textContent = "Link copiat în clipboard ✅";
+            } else {
+              statusEl.textContent = "Copiază manual linkul din bara browser-ului.";
+            }
+          } catch (e) {
+            statusEl.textContent = "Copiază manual linkul din bara browser-ului.";
+          }
+          setTimeout(() => {
+            statusEl.textContent = "";
+          }, 3000);
+        });
+      }
+
+      function setupTopIdeas() {
+        const input = document.getElementById("top-idea-input");
+        const btn = document.getElementById("addTopIdea");
+        const list = document.getElementById("top-ideas-list");
+        if (!input || !btn || !list) return;
+
+        function addIdea() {
+          const value = (input.value || "").trim();
+          if (!value) return;
+          const existing = list.querySelectorAll("li").length;
+          if (existing >= 5) {
+            alert("Poți adăuga maximum 5 idei în lista Top 5.");
+            return;
+          }
+          const li = document.createElement("li");
+          li.textContent = value;
+          list.appendChild(li);
+          input.value = "";
+        }
+
+        btn.addEventListener("click", addIdea);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            addIdea();
+          }
+        });
+      }
+
+      function setupMoments() {
+        const input = document.getElementById("moment-input");
+        const btn = document.getElementById("addMoment");
+        const list = document.getElementById("moments-list");
+        if (!input || !btn || !list) return;
+
+        function addMoment() {
+          const value = (input.value || "").trim();
+          if (!value) return;
+          const li = document.createElement("li");
+          li.textContent = value;
+          list.appendChild(li);
+          input.value = "";
+        }
+
+        btn.addEventListener("click", addMoment);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            addMoment();
+          }
+        });
+      }
+
+      /* INIT TOATE ACTIVITĂȚILE + NOTE + MOOD + SHARE */
+
       setupActivity(1, ["a1s1", "a1s2", "a1s3", "a1s4"]);
       setupActivity(2, ["a2s1", "a2s2", "a2s3", "a2s4", "a2s5", "a2s6"]);
       setupActivity(3, ["a3s1", "a3s2", "a3s3", "a3s4", "a3s5"]);
       setupActivity(4, ["a4s1", "a4s2", "a4s3", "a4s4", "a4s5"]);
       setupActivity(5, ["a5s1", "a5s2", "a5s3", "a5s4", "a5s5"]);
       setupActivity(6, ["a6s1", "a6s2", "a6s3", "a6s4"]);
+
+      setupNotes(1);
+      setupNotes(2);
+      setupNotes(3);
+      setupNotes(4);
+      setupNotes(5);
+      setupNotes(6);
+
+      setupMood();
+      setupShare();
+      setupTopIdeas();
+      setupMoments();
     });
   </script>
 </body>
